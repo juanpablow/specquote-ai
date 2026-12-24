@@ -1,0 +1,40 @@
+[project]
+name = "specquote"
+version = "0.1.0"
+description = "RFQ requirement extraction and deterministic pump matching"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.25.0",
+    "fastapi>=0.168.4",
+    "pdfplumber>=0.11.11",
+    "psycopg[binary]>=3.3.11",
+    "pydantic-settings>=2.16.4",
+    "python-multipart>=0.0.37",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.58.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/specquote"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = ["integration: requires the local database"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
